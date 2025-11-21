@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hilton Garden Inn - Consulta de Reservación</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>Hilton Garden Inn</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="search-section">
+                <h2>Consulta tu Reservación</h2>
+                <p class="subtitle">Ingresa el nombre del pasajero para buscar tu reservación</p>
+                
+                <form id="searchForm" class="search-form">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="nombreInput" 
+                            placeholder="Ej: NANCY SUJEY GOMEZ ESQUEDA"
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" class="btn-search">Buscar</button>
+                    </div>
+                </form>
+
+                <div id="errorMessage" class="error-message" style="display: none;">
+                    No se encontró ninguna reservación con ese nombre.
+                </div>
+            </section>
+
+            <section id="reservationSection" class="reservation-section" style="display: none;">
+                <div class="reservation-card">
+                    <div class="reservation-header">
+                        <h2>Reservación Confirmada</h2>
+                        <span class="status-badge">Confirmada</span>
+                    </div>
+
+                    <div class="reservation-info">
+                        <div class="info-row">
+                            <span class="label">Pasajero:</span>
+                            <span class="value" id="nombrePasajero"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Hotel:</span>
+                            <span class="value">Hotel Hilton Garden Inn</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Fechas:</span>
+                            <span class="value" id="fechasReservacion"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Habitación:</span>
+                            <span class="value" id="tipoHabitacion"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Capacidad:</span>
+                            <span class="value">2 personas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="amenities-section">
+                    <h3>Su estadía con Hilton Garden Inn incluye:</h3>
+                    <div class="amenities-grid">
+                        <div class="amenity-item">
+                            <span class="check-icon">✓</span>
+                            <span>Estacionamiento gratis</span>
+                        </div>
+                        <div class="amenity-item">
+                            <span class="check-icon">✓</span>
+                            <span>WiFi gratis</span>
+                        </div>
+                        <div class="amenity-item">
+                            <span class="check-icon">✓</span>
+                            <span>Habitación para no fumadores</span>
+                        </div>
+                        <div class="amenity-item">
+                            <span class="check-icon">✓</span>
+                            <span>Restaurante en el hotel</span>
+                        </div>
+                        <div class="amenity-item">
+                            <span class="check-icon">✓</span>
+                            <span>Piscina al aire libre</span>
+                        </div>
+                        <div class="amenity-item">
+                            <span class="check-icon">✓</span>
+                            <span>Gimnasio</span>
+                        </div>
+                        <div class="amenity-item">
+                            <span class="check-icon">✓</span>
+                            <span>Habitaciones donde se permiten mascotas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-details-section">
+                    <h3>Características de la habitación</h3>
+                    <div class="room-features">
+                        <div class="feature-item">Una cama King</div>
+                        <div class="feature-item">Televisor de 55 pulgadas</div>
+                        <div class="feature-item">Escritorio</div>
+                        <div class="feature-item">Silla ergonómica</div>
+                        <div class="feature-item">Refrigerador pequeño</div>
+                        <div class="feature-item">WiFi de cortesía</div>
+                        <div class="feature-item">Aire acondicionado regulable</div>
+                        <div class="feature-item">Cafetera y tetera</div>
+                        <div class="feature-item">Plancha y tabla de planchar</div>
+                    </div>
+
+                    <div class="room-description">
+                        <p>
+                            Descanse en esta elegante habitación con cama King. Disfrute de una buena noche de descanso 
+                            en la cama Suite Dreams® de Serta, que ofrece el equilibrio perfecto entre comodidad y soporte.
+                        </p>
+                        <p>
+                            Trabaje en la comodidad del escritorio con silla ergonómica. Vea un programa en el televisor 
+                            de alta definición de 55 pulgadas o navegue por la Web con WiFi de cortesía.
+                        </p>
+                        <p>
+                            Esta habitación también cuenta con un refrigerador pequeño, aire acondicionado regulable, 
+                            cafetera, tetera, plancha y tabla de planchar. Además, puede usar el centro de negocios 
+                            disponible las 24 horas con servicios de fotocopiado, fax e impresión.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="gallery-section">
+                    <h3>Galería de Imágenes</h3>
+                    <div class="gallery-container">
+                        <div class="gallery-main">
+                            <img id="mainImage" src="" alt="Habitación Hilton Garden Inn" class="main-image">
+                            <button class="gallery-btn prev-btn" id="prevBtn">‹</button>
+                            <button class="gallery-btn next-btn" id="nextBtn">›</button>
+                        </div>
+                        <div class="gallery-thumbnails" id="thumbnailContainer">
+                            <!-- Thumbnails se generan dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="services-section">
+                    <h3>Servicios y comodidades adicionales</h3>
+                    <div class="services-grid">
+                        <div class="service-item">Habitaciones comunicadas</div>
+                        <div class="service-item">Llave digital</div>
+                        <div class="service-item">Lounge ejecutivo</div>
+                        <div class="service-item">Servicio a la habitación</div>
+                        <div class="service-item">Servicio de restaurante</div>
+                        <div class="service-item">Piscina</div>
+                        <div class="service-item">Gimnasio</div>
+                        <div class="service-item">Estacionamiento</div>
+                        <div class="service-item">WiFi</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Hilton Garden Inn. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
